@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SunPower Solar - Service & Customer Management System</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Arial, sans-serif;
+        }
+        body {
+            background-color: #f4f7f9;
+            color: #333;
+            line-height: 1.6;
+        }
+        header {
+            background-color: #0b2545;
+            color: white;
+            padding: 15px 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .logo {
+            font-size: 22px;
+            font-weight: bold;
+        }
+        .logo span {
+            color: #ffb703;
+        }
+        nav {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+        nav button {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 15px;
+            font-weight: 500;
+            cursor: pointer;
+            padding: 5px 8px;
+        }
+        nav button:hover, nav button.active {
+            color: #ffb703;
+            border-bottom: 2px solid #ffb703;
+        }
+        .page-section {
+            display: none;
+        }
+        .page-section.active {
+            display: block;
+        }
+        .hero {
+            background: linear-gradient(rgba(11, 37, 69, 0.92), rgba(19, 64, 116, 0.92));
+            color: white;
+            text-align: center;
+            padding: 60px 20px;
+        }
+        .hero h1 {
+            font-size: 30px;
+            margin-bottom: 12px;
+        }
+        .hero p {
+            font-size: 16px;
+            margin-bottom: 22px;
+            color: #dbe9f4;
+        }
+        .page-banner {
+            background-color: #134074;
+            color: white;
+            text-align: center;
+            padding: 35px 20px;
+        }
+        .btn {
+            display: inline-block;
+            background-color: #ffb703;
+            color: #0b2545;
+            padding: 12px 24px;
+            font-weight: bold;
+            border-radius: 5px;
+            border: none;
+            cursor: pointer;
+            font-size: 15px;
+        }
+        .btn:hover {
+            background-color: #faa307;
+        }
+        .btn-small {
+            margin-top: 12px;
+            background-color: #0b2545;
+            color: white;
+            padding: 8px 16px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+        .container {
+            max-width: 1000px;
+            margin: 30px auto;
+            padding: 0 18px;
+            text-align: center;
+        }
+        .container h2 {
+            margin-bottom: 22px;
+            color: #0b2545;
+            font-size: 24px;
+        }
+        .cards {
+            display: flex;
+            gap: 18px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        .card {
+            background: white;
+            padding: 22px;
+            border-radius: 8px;
+            width: 300px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+            border-top: 4px solid #ffb703;
+        }
+        .card h3 {
+            margin-bottom: 10px;
+            color: #0b2545;
+        }
+        .price {
+            margin-top: 10px;
+            font-weight: bold;
+            color: #134074;
+        }
+        .stats-bar {
+            display: flex;
+            justify-content: space-around;
+            background-color: #0b2545;
+            color: white;
+            padding: 22px;
+            border-radius: 8px;
+            margin-top: 35px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        .stat-box h3 {
+            color: #ffb703;
+            font-size: 26px;
+        }
+        .table-wrap {
+            overflow-x: auto;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            margin-top: 15px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+        th, td {
+            padding: 11px 14px;
+            border: 1px solid #ddd;
+            text-align: left;
+            font-size: 14px;
+        }
+        th {
+            background-color: #0b2545;
+            color: white;
+        }
+        tr:nth-child(even) {
+            background-color: #f9fbfc;
+        }
+        .badge {
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: bold;
+            color: white;
+        }
+        .completed { background-color: #2a9d8f; }
+        .progress { background-color: #e9c46a; color: #0b2545; }
+        .pending { background-color: #e76f51; }
+        .form-box {
+            background: white;
+            max-width: 560px;
+            margin: 0 auto;
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            text-align: left;
+        }
+        .form-box label {
+            display: block;
+            margin-top: 14px;
+            margin-bottom: 5px;
+            font-weight: bold;
+            color: #0b2545;
+        }
+        .form-box input, .form-box select, .form-box textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+        .form-box button {
+            margin-top: 18px;
+            width: 100%;
+        }
+        footer {
+            background-color: #0b2545;
+            color: white;
+            text-align: center;
+            padding: 16px;
+            margin-top: 50px;
+            font-size: 13px;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">☀️ SunPower <span>Solar</span></div>
+        <nav>
+            <button class="nav-btn active" onclick="showPage('home', this)">Home</button>
+            <button class="nav-btn" onclick="showPage('services', this)">Services</button>
+            <button class="nav-btn" onclick="showPage('customer', this)">Customer Portal</button>
+            <button class="nav-btn" onclick="showPage('contact', this)">Contact</button>
+        </nav>
+    </header>
+
+    <!-- HOME SECTION -->
+    <div id="home" class="page-section active">
+        <section class="hero">
+            <h1>Solar Service & Customer Management System</h1>
+            <p>Complete Rooftop Solar Installation, Maintenance (AMC), and Customer Support Tracking.</p>
+            <button class="btn" onclick="showPage('customer', document.querySelectorAll('.nav-btn')[2])">Register Service Request</button>
+        </section>
+
+        <section class="container">
+            <h2>System Overview & Key Features</h2>
+            <div class="cards">
+                <div class="card">
+                    <h3>⚡ Solar Installation</h3>
+                    <p>Residential and commercial On-Grid & Off-Grid solar panel setup with subsidy assistance.</p>
+                </div>
+                <div class="card">
+                    <h3>🛠️ Maintenance & Repair</h3>
+                    <p>Scheduled panel cleaning, inverter diagnostics, wiring checks, and annual maintenance contracts.</p>
+                </div>
+                <div class="card">
+                    <h3>📋 Customer Management</h3>
+                    <p>Centralized customer service ticket booking, technician assignment, and live status tracking.</p>
+                </div>
+            </div>
+
+            <div class="stats-bar">
+                <div class="stat-box">
+                    <h3>150+</h3>
+                    <p>Installations Completed</p>
+                </div>
+                <div class="stat-box">
+                    <h3>98%</h3>
+                    <p>Customer Satisfaction</p>
+                </div>
+                <div class="stat-box">
+                    <h3>24 Hrs</h3>
+                    <p>Service Response Time</p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- SERVICES SECTION -->
+    <div id="services" class="page-section">
+        <section class="page-banner">
+            <h1>Our Solar Services & AMC Plans</h1>
+            <p>Reliable clean energy solutions and regular servicing for maximum power output.</p>
+        </section>
+
+        <section class="container">
+            <h2>Installation & Maintenance Services</h2>
+            <div class="cards">
+                <div class="card">
+                    <h3>🏠 3kW Home Solar Setup</h3>
+                    <p>Ideal for 2–3 BHK homes. Saves up to ₹3,500/month on electricity bills.</p>
+                    <p class="price">Est. Cost: ₹1,80,000*</p>
+                    <button class="btn-small" onclick="showPage('customer', document.querySelectorAll('.nav-btn')[2])">Book Survey</button>
+                </div>
+                <div class="card">
+                    <h3>🏢 10kW Commercial Setup</h3>
+                    <p>Designed for offices, shops, and clinics with net-metering support.</p>
+                    <p class="price">Est. Cost: ₹5,50,000*</p>
+                    <button class="btn-small" onclick="showPage('customer', document.querySelectorAll('.nav-btn')[2])">Book Survey</button>
+                </div>
+                <div class="card">
+                    <h3>🧹 Annual Maintenance (AMC)</h3>
+                    <p>4 quarterly deep cleanings, inverter health check, and priority fault repair.</p>
+                    <p class="price">Plan: ₹4,999 / Year</p>
+                    <button class="btn-small" onclick="showPage('customer', document.querySelectorAll('.nav-btn')[2])">Subscribe AMC</button>
+                </div>
+            </div>
+
+            <h2 style="margin-top: 40px;">Service Tariff & Inspection Charges</h2>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Service ID</th>
+                            <th>Service Name</th>
+                            <th>Description</th>
+                            <th>Standard Charge</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>SRV-01</td>
+                            <td>Site Survey & Feasibility</td>
+                            <td>Roof area measurement & shadow analysis</td>
+                            <td>Free</td>
+                        </tr>
+                        <tr>
+                            <td>SRV-02</td>
+                            <td>Solar Panel Cleaning</td>
+                            <td>De-ionized water wash for up to 10 panels</td>
+                            <td>₹799</td>
+                        </tr>
+                        <tr>
+                            <td>SRV-03</td>
+                            <td>Inverter & Battery Check</td>
+                            <td>Voltage testing, earthing & fault diagnosis</td>
+                            <td>₹599</td>
+                        </tr>
+                        <tr>
+                            <td>SRV-04</td>
+                            <td>Net Meter Documentation</td>
+                            <td>DISCOM approval & subsidy paperwork support</td>
+                            <td>₹1,500</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </div>
+
+    <!-- CUSTOMER PORTAL SECTION -->
+    <div id="customer" class="page-section">
+        <section class="page-banner">
+            <h1>Customer Service & Ticket Management</h1>
+            <p>Submit a new installation/repair request or track existing customer records.</p>
+        </section>
+
+        <section class="container">
+            <h2>New Customer Service Request Form</h2>
+            <div class="form-box">
+                <form id="ticketForm" onsubmit="addTicket(event)">
+                    <label>Customer Full Name:</label>
+                    <input type="text" id="custName" placeholder="Enter customer name" required>
+
+                    <label>Mobile Number:</label>
+                    <input type="tel" id="custPhone" placeholder="Enter 10-digit mobile number" required>
+
+                    <label>Address / Area:</label>
+                    <input type="text" id="custAddr" placeholder="Enter locality, city" required>
+
+                    <label>Select Service Type:</label>
+                    <select id="serviceType" required>
+                        <option value="New Rooftop Solar Installation">New Rooftop Solar Installation</option>
+                        <option value="Solar Panel Cleaning">Solar Panel Cleaning</option>
+                        <option value="Inverter / Wiring Repair">Inverter / Wiring Repair</option>
+                        <option value="Annual Maintenance Contract (AMC)">Annual Maintenance Contract (AMC)</option>
+                    </select>
+
+                    <label>System Capacity (kW):</label>
+                    <select id="sysSize">
+                        <option value="3 kW">1 kW - 3 kW (Residential)</option>
+                        <option value="5 kW">5 kW - 10 kW (Large Home / Shop)</option>
+                        <option value="15 kW">Above 10 kW (Commercial)</option>
+                    </select>
+
+                    <label>Requirement Details:</label>
+                    <textarea rows="2" placeholder="Describe your issue or requirement..."></textarea>
+
+                    <button type="submit" class="btn">Submit Service Ticket</button>
+                </form>
+            </div>
+
+            <h2 style="margin-top: 40px;">Active Customer Service Records</h2>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Ticket ID</th>
+                            <th>Customer Name</th>
+                            <th>System Size</th>
+                            <th>Service Requested</th>
+                            <th>Technician</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="recordsBody">
+                        <tr>
+                            <td>#SOL-101</td>
+                            <td>Rajesh Sharma</td>
+                            <td>3 kW</td>
+                            <td>New Installation</td>
+                            <td>Amit Verma</td>
+                            <td><span class="badge completed">Completed</span></td>
+                        </tr>
+                        <tr>
+                            <td>#SOL-102</td>
+                            <td>Sneha Deshmukh</td>
+                            <td>5 kW</td>
+                            <td>Panel Cleaning & AMC</td>
+                            <td>Rahul Patil</td>
+                            <td><span class="badge progress">In Progress</span></td>
+                        </tr>
+                        <tr>
+                            <td>#SOL-103</td>
+                            <td>Vikram Joshi</td>
+                            <td>10 kW</td>
+                            <td>Inverter Fault Check</td>
+                            <td>Amit Verma</td>
+                            <td><span class="badge pending">Pending</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </div>
+
+    <!-- CONTACT SECTION -->
+    <div id="contact" class="page-section">
+        <section class="page-banner">
+            <h1>About & Contact Us</h1>
+            <p>Get in touch with our solar support desk or visit our service center.</p>
+        </section>
+
+        <section class="container">
+            <div class="cards">
+                <div class="card" style="width: 420px; text-align: left;">
+                    <h3>📍 Office & Service Center</h3>
+                    <p><strong>SunPower Solar Solutions</strong></p>
+                    <p>Plot No. 24, Main Ring Road, Near IT Park</p>
+                    <p><strong>Phone:</strong> +91 98765 43210</p>
+                    <p><strong>Email:</strong> support@sunpowersolar.in</p>
+                    <p><strong>Hours:</strong> Mon - Sat (9:30 AM – 6:30 PM)</p>
+                </div>
+
+                <div class="card" style="width: 420px; text-align: left;">
+                    <h3>🎓 Field Project Details</h3>
+                    <p><strong>Project Title:</strong> Solar Service & Customer Management System</p>
+                    <p><strong>Course:</strong> B.Sc. Computer Science (3rd Semester)</p>
+                    <p><strong>Technologies Used:</strong> HTML5, CSS3 & JavaScript</p>
+                    <p><strong>Objective:</strong> To digitize solar service requests, AMC plans, and customer status tracking.</p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <footer>
+        <p>© 2026 Solar Service & Customer Management System | BSc CS 3rd Semester Field Project</p>
+    </footer>
+
+    <script>
+        let ticketCounter = 104;
+
+        function showPage(pageId, btnElement) {
+            document.querySelectorAll('.page-section').forEach(sec => sec.classList.remove('active'));
+            document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('active'));
+            document.getElementById(pageId).classList.add('active');
+            if (btnElement) btnElement.classList.add('active');
+            window.scrollTo(0, 0);
+        }
+
+        function addTicket(e) {
+            e.preventDefault();
+            const name = document.getElementById('custName').value;
+            const service = document.getElementById('serviceType').value;
+            const size = document.getElementById('sysSize').value;
+
+            const tbody = document.getElementById('recordsBody');
+            const row = document.createElement('tr');
+            row.innerHTML = `
+                <td>#SOL-${ticketCounter++}</td>
+                <td>${name}</td>
+                <td>${size}</td>
+                <td>${service}</td>
+                <td>Suresh Nair</td>
+                <td><span class="badge pending">Pending</span></td>
+            `;
+            tbody.prepend(row);
+            document.getElementById('ticketForm').reset();
+            alert('Service Ticket Registered! Check the table below.');
+        }
+    </script>
+
+</body>
+</html>
